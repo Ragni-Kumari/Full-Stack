@@ -1,15 +1,16 @@
 import { RouterProvider } from "react-router"
 import { router } from "./app.routes" 
 import { AuthProvider } from "./features/auth/authContext"
-
+import { InterviewProvider } from "./features/interview/interview.context"
 
 function App() {
 
   return (
     <AuthProvider>
-      <RouterProvider router={router}/>
+      <InterviewProvider>
+        <RouterProvider router={router}/>
+      </InterviewProvider>
     </AuthProvider>
-
   )
 }
 

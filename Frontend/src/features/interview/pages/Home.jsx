@@ -5,18 +5,68 @@ import { useNavigate } from 'react-router'
 
 const Home = () => {
 
-    const { loading, generateReport,reports } = useInterview()
-    const [ jobDescription, setJobDescription ] = useState("")
-    const [ selfDescription, setSelfDescription ] = useState("")
+    const { loading, generateReport, reports } = useInterview()
+    const [jobDescription, setJobDescription] = useState("")
+    const [selfDescription, setSelfDescription] = useState("")
     const resumeInputRef = useRef()
 
     const navigate = useNavigate()
 
+
     const handleGenerateReport = async () => {
-        const resumeFile = resumeInputRef.current.files[ 0 ]
-        const data = await generateReport({ jobDescription, selfDescription, resumeFile })
-        navigate(`/interview/${data._id}`)
-    }
+        try {
+            const resumeFile = resumeInputRef.current?.files?.[0];
+
+            if (!jobDescription.trim()) {
+                alert("Please enter the Job Description.");
+                return;
+            }
+
+            if (!resumeFile && !selfDescription.trim()) {
+                alert("Please upload your Resume or enter your Self Description.");
+                return;
+            }
+
+            if (resumeFile) {
+                const allowedTypes = [
+                    "application/pdf"
+                ];
+
+                if (!allowedTypes.includes(resumeFile.type)) {
+                    alert("Please upload a PDF resume.");
+                    return;
+                }
+
+                if (resumeFile.size > 5 * 1024 * 1024) {
+                    alert("Resume size must be less than 5MB.");
+                    return;
+                }
+            }
+
+            const data = await generateReport({
+                jobDescription,
+                selfDescription,
+                resumeFile
+            });
+
+            if (!data?._id) {
+                alert("Interview report could not be generated.");
+                return;
+            }
+
+            navigate(`/interview/${data._id}`);
+
+        } catch (error) {
+            console.error("Interview Generation Failed:", error);
+
+            alert(
+                error.response?.data?.message ||
+                error.message ||
+                "Something went wrong while generating your interview plan."
+            );
+        }
+    };
+
 
     if (loading) {
         return (
@@ -81,8 +131,14 @@ const Home = () => {
                                 </span>
                                 <p className='dropzone__title'>Click to upload or drag &amp; drop</p>
                                 <p className='dropzone__subtitle'>PDF or DOCX (Max 5MB)</p>
-                                <input ref={resumeInputRef} hidden type='file' id='resume' name='resume' accept='.pdf,.docx' />
-                            </label>
+                                <input
+                                    ref={resumeInputRef}
+                                    hidden
+                                    type="file"
+                                    id="resume"
+                                    name="resume"
+                                    accept=".pdf,application/pdf"
+                                />                            </label>
                         </div>
 
                         {/* OR Divider */}

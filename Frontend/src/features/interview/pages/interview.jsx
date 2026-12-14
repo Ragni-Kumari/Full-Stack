@@ -60,7 +60,7 @@ const RoadMapDay = ({ day }) => (
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
     const { report, getReportById, loading, getResumePdf } = useInterview()
-    const { interviewId } = useParams()
+    const { interviewId } = useParams() 
 
     useEffect(() => {
         if (interviewId) {
