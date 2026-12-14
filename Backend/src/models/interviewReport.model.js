@@ -1,39 +1,6 @@
 const mongoose = require('mongoose');
 
 
-/**
- * job description schema : String
- * resume text : String
- * self description :String
- * 
- * matchScore : Number
- * 
- * Technical question : 
- *    [{
- *      question : "",
- *      intention: "",
- *      answer: ""
- *    }]
- * Behaviora question : 
- *    [{
- *      question : "",
- *      intention: "",
- *      answer: ""
- *    }]
- * Skill gap : [{
- *    slill : "",
- *    severity : "",
- *    type: String,
- *    enum : ["low", "medium", "high"]
- *    }]
- * preparation plan : [{
- *     day : Number,
- *     focus : String,
- *     task : [String]
- *  }]
-*/
-
-
 const technicalQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
@@ -119,6 +86,10 @@ const interviewReportSchema = new mongoose.Schema({
     behavioralQuestions: [ behavioralQuestionSchema ],
     skillGaps: [ skillGapSchema ],
     preparationPlan: [ preparationPlanSchema ],
+    user:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref:"users"
+    }
 
 }, {
     timestamps: true
